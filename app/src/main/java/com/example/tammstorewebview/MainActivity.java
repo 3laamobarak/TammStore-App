@@ -26,7 +26,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Install Splash Screen
-        SplashScreen.installSplashScreen(this);
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+        
+        long startTime = System.currentTimeMillis();
+        splashScreen.setKeepOnScreenCondition(() -> System.currentTimeMillis() - startTime < 2000);
         
         // Enable Edge-to-Edge
         EdgeToEdge.enable(this);
