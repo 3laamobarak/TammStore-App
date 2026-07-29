@@ -8,9 +8,14 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -23,12 +28,28 @@ public class MainActivity extends AppCompatActivity {
         // Install Splash Screen
         SplashScreen.installSplashScreen(this);
         
+        // Enable Edge-to-Edge
+        EdgeToEdge.enable(this);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Configure System Bars legibility (Dark icons for White background)
+        WindowInsetsControllerCompat controller = new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(true);
+        controller.setAppearanceLightNavigationBars(true);
+
+        View mainView = findViewById(R.id.main);
         webView = findViewById(R.id.webview);
         errorLayout = findViewById(R.id.layout_error);
         Button btnRetry = findViewById(R.id.btn_retry);
+
+        // Apply window insets to the root container to create a "safe area"
+        ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         btnRetry.setOnClickListener(v -> {
             errorLayout.setVisibility(View.GONE);
